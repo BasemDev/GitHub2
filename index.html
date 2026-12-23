@@ -254,4 +254,275 @@
             border-top-right-radius: 18px;
         }
 
-        .envelope-
+        .envelope-wrapper.opened .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .pocket {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+            background: linear-gradient(180deg, #ff4d6d, #a4133c);
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 3;
+        }
+
+        .seal {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe5ec, #ff0a54);
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            z-index: 5;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .envelope-wrapper.opened .seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4);
+            pointer-events: none;
+        }
+
+        .letter-sheet {
+            width: 100%;
+            background: var(--paper);
+            color: var(--ink);
+            border-radius: 24px;
+            padding: clamp(28px, 5vw, 48px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+            border: 2px solid rgba(255, 77, 141, 0.25);
+            transform: translateY(45px) scale(0.95);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1.1s ease, opacity 0.8s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+            position: relative;
+        }
+
+        .letter-sheet.visible {
+            max-height: 2200px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .letter-sheet::before {
+            content: "❤";
+            position: absolute;
+            top: 18px;
+            left: 24px;
+            font-size: 1.6rem;
+            color: rgba(201, 24, 74, 0.25);
+        }
+
+        .letter-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            color: #b51748;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .letter-text p {
+            font-size: 1.16rem;
+            line-height: 2.15;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .highlight-love {
+            text-align: center !important;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.7rem !important;
+            color: #c9184a;
+            margin: 24px 0 !important;
+        }
+
+        .sign {
+            margin-top: 28px;
+            text-align: left;
+            font-weight: 800;
+            color: #6a040f;
+            font-size: 1.15rem;
+        }
+
+        .actions-bar {
+            display: none;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .actions-bar.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <main class="app">
+        <section class="lock-screen" id="lockScreen">
+            <div class="badge">رسالة سرية خاصة</div>
+            <h1>للمزة 😉</h1>
+            <p class="subtitle">
+                المكان ده مش لأي حد… اكتب الباسورد الأول عشان يفتح لك الظرف.
+                <br>
+                تلميح: يوم 9 شهر 6 سنة 2025.
+            </p>
+
+            <form class="pass-box" id="passForm">
+                <input type="password" id="passInput" inputmode="numeric" placeholder="09062025" autocomplete="off" required>
+                <button type="submit" class="btn-primary">افتح البباب</button>
+            </form>
+
+            <button type="button" class="btn-ghost" id="togglePass">إظهار / إخفاء الباسورد</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </section>
+
+        <section class="stage" id="stage">
+            <p class="stage-hint" id="stageHint">الباسورد صح ✨ اضغط على الظرف عشان يفتح</p>
+
+            <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="افتح الظرف">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="seal">💌</div>
+                </div>
+            </div>
+
+            <article class="letter-sheet" id="letterSheet">
+                <h2 class="letter-title">للمزة 😉</h2>
+                <div class="letter-text">
+                    <p>
+                        بحبك… كلمة بسيطة بس جواها دنيا كاملة مش عارف أختصرها في سطر ولا اتنين. من أول ما بقيتِ جزء من أيامي وأنا حاسس إن الدنيا خدت لون تاني, لون أهدى وأجمل وأقرب للقلب.
+                    </p>
+                    <p>
+                        أكتر حاجة بتخليني أحبك أكتر كل يوم إن وجودك لوحده بيطمني. حتى في الأيام التقيلة أو الزحمة, فكرة إنك موجودة وإن في ضحكة أو كلمة منك بتهون كل حاجة بتكفيني.
+                    </p>
+                    <p>
+                        بحب تفاصيلك, وبحب طريقتك, وبحب اللحظات الصغيرة اللي بنعديها سوا من غير ترتيب. نفسي دايماً أكون الشخص اللي يقف جنبك, يفهمك, ويحافظ على قلبك زي ما هو أغلى حاجة عندي.
+                    </p>
+                    <p class="highlight-love">بحبك أوي, ومفيش حاجة في الدنيا تغير ده ❤️</p>
+                    <p>
+                        عملت الصفحة دي مخصوص عشان لما تفتحيها في أي وقت تفتكري إن في حد شايفك أجمل حاجة حصلت له, ومستني يكتب معاكي حكايات أحلى وأحلى.
+                    </p>
+                    <div class="sign">من باسم — للأبد</div>
+                </div>
+            </article>
+
+            <div class="actions-bar" id="actionsBar">
+                <button type="button" class="btn-ghost" id="replayBtn">إعادة غلق الظرف</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const CORRECT_PASSWORDS = new Set([
+            "09062025",
+            "962025",
+            "09/06/2025",
+            "9/6/2025",
+            "2025-06-09"
+        ]);
+
+        const lockScreen = document.getElementById("lockScreen");
+        const passForm = document.getElementById("passForm");
+        const passInput = document.getElementById("passInput");
+        const togglePass = document.getElementById("togglePass");
+        const errorMsg = document.getElementById("errorMsg");
+
+        const stage = document.getElementById("stage");
+        const stageHint = document.getElementById("stageHint");
+        const envelopeWrapper = document.getElementById("envelopeWrapper");
+        const letterSheet = document.getElementById("letterSheet");
+        const actionsBar = document.getElementById("actionsBar");
+        const replayBtn = document.getElementById("replayBtn");
+
+        togglePass.addEventListener("click", () => {
+            passInput.type = passInput.type === "password" ? "text" : "password";
+            passInput.focus();
+        });
+
+        passForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const normalized = passInput.value.trim().replace(/\s+/g, "");
+
+            if (CORRECT_PASSWORDS.has(normalized)) {
+                errorMsg.textContent = "";
+                lockScreen.classList.add("hidden");
+                stage.classList.add("active");
+                spawnBurstHearts(18);
+            } else {
+                errorMsg.textContent = "مش ده الباسورد… جربي تاني (9/6/2025).";
+                lockScreen.classList.remove("shake");
+                void lockScreen.offsetWidth;
+                lockScreen.classList.add("shake");
+            }
+        });
+
+        function openEnvelope() {
+            if (envelopeWrapper.classList.contains("opened")) return;
+            envelopeWrapper.classList.add("opened");
+            stageHint.textContent = "الورقة طلعت لك من جوا الظرف 💖";
+            setTimeout(() => {
+                letterSheet.classList.add("visible");
+                actionsBar.classList.add("show");
+                spawnBurstHearts(26);
+            }, 450);
+        }
+
+        envelopeWrapper.addEventListener("click", openEnvelope);
+        envelopeWrapper.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        replayBtn.addEventListener("click", () => {
+            letterSheet.classList.remove("visible");
+            actionsBar.classList.remove("show");
+            setTimeout(() => {
+                envelopeWrapper.classList.remove("opened");
+                stageHint.textContent = "اضغط على الظرف عشان يفتح من تاني ✨";
+            }, 350);
+        });
+
+        const heartsBg = document.getElementById("heartsBg");
+        const heartChars = ["❤", "💖", "✨", "💕"];
+        for (let i = 0; i < 18; i++) {
+            const el = document.createElement("span");
+            el.className = "floating-heart";
+            el.textContent = heartChars[i % heartChars.length];
+            el.style.left = `${Math.random() * 100}%`;
+            el.style.fontSize = `${16 + Math.random() * 20}px`;
+            el.style.animationDuration = `${7 + Math.random() * 8}s`;
+            el.style.animationDelay = `${Math.random() * 6}s`;
+            heartsBg.appendChild(el);
+        }
+
+        function spawnBurstHearts(count) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement("span");
+                el.className = "floating-heart";
+                el.textContent = heartChars[i % heartChars.length];
+                el.style.left = `${15 + Math.random() * 70}%`;
+                el.style.fontSize = `${20 + Math.random() * 22}px`;
+                el.style.animationDuration = `${3.5 + Math.random() * 3.5}s`;
+                el.style.animationDelay = "0s";
+                heartsBg.appendChild(el);
+                setTimeout(() => el.remove(), 7000);
+            }
+        }
+    </script>
+</body>
+</html>
